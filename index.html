@@ -649,6 +649,12 @@
     const SUPABASE_URL = "https://pmzcuavqywbnjwkksxeo.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_RyZAoZwC1eCUfiq5WTI4kA_LZeqbkbq";
 
+    const DEFAULT_SIGNATORIES = {
+      sign3: "Wenda Derianti",
+      sign4: "Muhiddin",
+      sign5: "Tatar Suharmoko"
+    };
+
     const OPTIONS = {
       hardware: ["PC", "LAPTOP"],
       hp: ["Yes", "No"],
@@ -798,7 +804,7 @@
     }
 
     function applyFormData(d) {
-      resetForm();
+      clearAllInputs();
       document.getElementById("in-nama").value = d.nama || "";
       document.getElementById("in-tanggal").value = d.tanggal || "";
       document.getElementById("in-jabatan").value = d.jabatan || "";
@@ -822,15 +828,26 @@
       document.getElementById("in-uraian").value = d.uraian || "";
       document.getElementById("in-sign-1").value = d.sign1 || "";
       document.getElementById("in-sign-2").value = d.sign2 || "";
-      document.getElementById("in-sign-3").value = d.sign3 || "";
-      document.getElementById("in-sign-4").value = d.sign4 || "";
-      document.getElementById("in-sign-5").value = d.sign5 || "";
+      document.getElementById("in-sign-3").value = d.sign3 || DEFAULT_SIGNATORIES.sign3;
+      document.getElementById("in-sign-4").value = d.sign4 || DEFAULT_SIGNATORIES.sign4;
+      document.getElementById("in-sign-5").value = d.sign5 || DEFAULT_SIGNATORIES.sign5;
       renderPreview();
     }
 
-    function resetForm() {
+    function clearAllInputs() {
       document.querySelectorAll('#editor input[type="text"], #editor textarea').forEach(el => el.value = "");
       document.querySelectorAll('#editor input[type="checkbox"], #editor input[type="radio"]').forEach(el => el.checked = false);
+    }
+
+    function applyDefaultSignatories() {
+      document.getElementById("in-sign-3").value = DEFAULT_SIGNATORIES.sign3;
+      document.getElementById("in-sign-4").value = DEFAULT_SIGNATORIES.sign4;
+      document.getElementById("in-sign-5").value = DEFAULT_SIGNATORIES.sign5;
+    }
+
+    function resetForm() {
+      clearAllInputs();
+      applyDefaultSignatories();
       renderPreview();
     }
 
@@ -943,6 +960,7 @@
     }
 
     initControls();
+    applyDefaultSignatories();
     renderPreview();
     checkUrlIdOnLoad();
   </script>
