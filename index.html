@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORMULIR IT - BEKA</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 110'%3E%3Cpolygon points='22,0 110,0 110,88 88,110 0,110 0,22' fill='%23E35A21'/%3E%3Cpolygon points='20,20 90,20 55,55 90,55 90,90 20,90' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-ui: #f1f5f9;
+      --card-bg: #ffffff;
+      --border: #cbd5e1;
+      --text-main: #0f172a;
+      --beka-blue: #155880;
+      --beka-orange: #e35a21;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg-ui);
+      color: var(--text-main);
+    }
+
+    .topbar {
+      background: #ffffff;
+      color: var(--beka-blue);
+      padding: 10px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 3px solid var(--beka-blue);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-bar svg {
+      height: 34px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-divider {
+      width: 1.5px;
+      height: 26px;
+      background: #cbd5e1;
+    }
+
+    .topbar h1 {
+      font-size: 17px;
+      margin: 0;
+      font-weight: 700;
+      color: var(--beka-blue);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .btn-send { background: #16a34a; color: #fff; }
+    .btn-send:hover { background: #15803d; }
+    .btn-inbox { background: #0f172a; color: #fff; }
+    .btn-inbox:hover { background: #334155; }
+    .btn-print { background: var(--beka-blue); color: #fff; }
+    .btn-print:hover { background: #0f4160; }
+    .btn-reset { background: var(--beka-orange); color: #fff; }
+    .btn-reset:hover { background: #c74a16; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 20px;
+      padding: 20px;
+      max-width: 1500px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .editor-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+    }
+
+    .editor-section {
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+
+    .editor-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .editor-section h2 {
+      font-size: 14px;
+      margin: 0 0 10px;
+      color: var(--beka-blue);
+    }
+
+    .field { margin-bottom: 10px; }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+
+    .field input[type="text"],
+    .field textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .field textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .inline-options {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+
+    .inline-options label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 500;
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 10px;
+    }
+
+    .preview-wrapper {
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      color: #000000;
+      padding: 9mm 12mm;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 9pt;
+      line-height: 1.24;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .doc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--beka-blue);
+      padding-bottom: 5px;
+      margin-bottom: 6px;
+    }
+
+    .doc-header svg {
+      height: 28px;
+      width: auto;
+      display: block;
+    }
+
+    .doc-title {
+      font-weight: 700;
+      font-size: 13.5pt;
+      letter-spacing: 0.6px;
+      color: var(--beka-blue);
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 5px;
+      font-size: 8.9pt;
+    }
+
+    .meta-table td {
+      padding: 1.5px 4px;
+      vertical-align: top;
+    }
+
+    .strike {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    .box-mark {
+      display: inline-block;
+      width: 10px;
+      font-family: "DejaVu Sans", Arial, sans-serif;
+      font-weight: 700;
+    }
+
+    .cat-block { margin-bottom: 4.5px; }
+    .cat-title { font-weight: 700; margin-bottom: 1.5px; }
+    .sub-row { padding-left: 14px; margin-bottom: 1.5px; }
+
+    .note-italic {
+      font-style: italic;
+      font-size: 7.7pt;
+      color: #111;
+      padding-left: 14px;
+      margin-top: 1px;
+    }
+
+    .multi-cols-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px 6px;
+      padding-left: 14px;
+    }
+
+    .uraian-box {
+      border: 1px solid #000;
+      padding: 5px 7px;
+      min-height: 64px;
+      white-space: pre-line;
+      font-size: 8.5pt;
+      line-height: 1.24;
+      margin-top: 2px;
+    }
+
+    .sign-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      text-align: center;
+      margin-top: 6px;
+      font-size: 8.4pt;
+    }
+
+    .sign-col { padding: 0 3px; }
+    .sign-space { height: 34px; }
+
+    .sign-name {
+      font-weight: 700;
+      border-bottom: 1px solid #000;
+      padding-bottom: 2px;
+      margin: 0 4px 2px;
+    }
+
+    .sign-role { font-size: 7.7pt; }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #fff;
+      width: 100%;
+      max-width: 760px;
+      max-height: 82vh;
+      border-radius: 10px;
+      padding: 18px;
+      overflow-y: auto;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+    }
+
+    .inbox-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .inbox-meta { font-size: 13px; }
+    .inbox-sub { font-size: 11.5px; color: #475569; margin-top: 2px; }
+
+    @media (max-width: 1100px) {
+      .workspace { grid-template-columns: 1fr; }
+      .editor-panel { max-height: none; }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 6mm 8mm;
+      }
+
+      body {
+        background: #fff;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .topbar,
+      .editor-panel,
+      .modal-backdrop {
+        display: none !important;
+      }
+
+      .workspace {
+        display: block;
+        padding: 0;
+        margin: 0;
+        max-width: none;
+      }
+
+      .preview-wrapper {
+        display: block;
+        overflow: visible;
+      }
+
+      .a4-sheet {
+        width: 100%;
+        min-height: auto;
+        padding: 0;
+        box-shadow: none;
+        font-size: 8.6pt;
+        line-height: 1.2;
+      }
+
+      .sign-space { height: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="beka-logo" viewBox="0 0 540 110">
+        <polygon points="22,0 110,0 110,88 88,110 0,110 0,22" fill="#E35A21" />
+        <polygon points="20,20 90,20 55,55 90,55 90,90 20,90" fill="#FFFFFF" />
+        <path d="M135,14 H202 C219,14 230,23 230,36 C230,45 224,52 214,55 C226,58 233,66 233,77 C233,91 221,100 203,100 H135 Z M161,32 V47 H196 C202,47 206,44 206,39.5 C206,35 202,32 196,32 Z M161,64 V82 H198 C205,82 209,78.5 209,73 C209,67.5 205,64 198,64 Z" fill="#155880" />
+        <rect x="248" y="14" width="76" height="22" fill="#155880" />
+        <rect x="248" y="46" width="76" height="22" fill="#155880" />
+        <rect x="248" y="78" width="76" height="22" fill="#155880" />
+        <polygon points="341,14 367,14 367,50 406,14 438,14 391,56 441,100 407,100 367,63 367,100 341,100" fill="#155880" />
+        <polygon points="480,14 504,14 540,100 513,100 492,46 471,100 444,100" fill="#155880" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand-bar">
+      <svg aria-label="BEKA Logo"><use href="#beka-logo"></use></svg>
+      <div class="brand-divider"></div>
+      <h1>Formulir IT</h1>
+    </div>
+    <div class="btn-group">
+      <button type="button" class="btn-send" onclick="submitFormToSupabase()">Kirim Form ke IT</button>
+      <button type="button" class="btn-inbox" onclick="openInbox()">Ambil Form Masuk</button>
+      <button type="button" class="btn-reset" onclick="resetForm()">Reset Form</button>
+      <button type="button" class="btn-print" onclick="window.print()">Cetak Form (A4)</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="editor-panel" id="editor">
+      <div class="editor-section">
+        <h2>Identitas Pemohon</h2>
+        <div class="field">
+          <label for="in-nama">Nama</label>
+          <input type="text" id="in-nama" oninput="renderPreview()" />
+        </div>
+        <div class="field">
+          <label for="in-tanggal">Tanggal</label>
+          <input type="text" id="in-tanggal" placeholder="Contoh: 24 November 2026" oninput="renderPreview()" />
+        </div>
+        <div class="field">
+          <label for="in-jabatan">Jabatan</label>
+          <input type="text" id="in-jabatan" oninput="renderPreview()" />
+        </div>
+        <div class="field">
+          <label for="in-divisi">Divisi</label>
+          <input type="text" id="in-divisi" oninput="renderPreview()" />
+        </div>
+      </div>
+
+      <div class="editor-section">
+        <h2>1. Email</h2>
+        <div class="field">
+          <label>Jenis Email (yang tidak dipilih otomatis dicoret)</label>
+          <div class="inline-options">
+            <label><input type="radio" name="emailType" value="Individu" onchange="renderPreview()" /> Individu</label>
+            <label><input type="radio" name="emailType" value="Group" onchange="renderPreview()" /> Group</label>
+            <label><input type="radio" name="emailType" value="Both" onchange="renderPreview()" /> Keduanya</label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="in-email-user">Username / Nama Email (@bekawire.com)</label>
+          <input type="text" id="in-email-user" placeholder="contoh: tatar.suharmoko" oninput="renderPreview()" />
+        </div>
+      </div>
+
+      <div class="editor-section">
+        <h2>2. Peralatan Kerja</h2>
+        <div class="field">
+          <label>a. Hardware</label>
+          <div class="inline-options" id="opt-hardware"></div>
+        </div>
+        <div class="field">
+          <label>b. HP</label>
+          <div class="inline-options" id="opt-hp"></div>
+        </div>
+        <div class="field">
+          <label>c. SimCard</label>
+          <div class="inline-options" id="opt-simcard"></div>
+        </div>
+        <div class="field">
+          <label>d. Software</label>
+          <div class="inline-options" id="opt-software"></div>
+        </div>
+        <div class="field">
+          <label>e. HRIS</label>
+          <div class="inline-options" id="opt-hris"></div>
+        </div>
+      </div>
+
+      <div class="editor-section">
+        <h2>3. Akses Folder Sites Division (SharePoint)</h2>
+        <div class="inline-options grid-2" id="opt-sharepoint"></div>
+      </div>
+
+      <div class="editor-section">
+        <h2>4. Module ERP</h2>
+        <div class="inline-options grid-2" id="opt-erp"></div>
+      </div>
+
+      <div class="editor-section">
+        <h2>5. Maintenance and Services</h2>
+        <div class="inline-options grid-2" id="opt-maintenance"></div>
+        <div class="field" style="margin-top:10px;">
+          <label for="in-uraian">Uraian</label>
+          <textarea id="in-uraian" oninput="renderPreview()"></textarea>
+        </div>
+      </div>
+
+      <div class="editor-section">
+        <h2>Penandatangan</h2>
+        <div class="field">
+          <label for="in-sign-1">Diajukan oleh (User)</label>
+          <input type="text" id="in-sign-1" oninput="renderPreview()" />
+        </div>
+        <div class="field">
+          <label for="in-sign-2">Disetujui oleh (Atasan Langsung)</label>
+          <input type="text" id="in-sign-2" oninput="renderPreview()" />
+        </div>
+        <div class="field">
+          <label for="in-sign-3">Kepala Divisi IT</label>
+          <input type="text" id="in-sign-3" oninput="renderPreview()" />
+        </div>
+        <div class="field">
+          <label for="in-sign-4">HRGA</label>
+          <input type="text" id="in-sign-4" oninput="renderPreview()" />
+        </div>
+        <div class="field">
+          <label for="in-sign-5">Diketahui oleh (Factory Manager)</label>
+          <input type="text" id="in-sign-5" oninput="renderPreview()" />
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-wrapper">
+      <div class="a4-sheet" id="a4-sheet">
+        <div>
+          <div class="doc-header">
+            <svg aria-label="BEKA Logo"><use href="#beka-logo"></use></svg>
+            <div class="doc-title">FORMULIR IT</div>
+          </div>
+
+          <table class="meta-table">
+            <tr>
+              <td style="width:13%">Nama</td>
+              <td style="width:2%">:</td>
+              <td style="width:45%" id="pv-nama"></td>
+              <td style="width:13%">Tanggal</td>
+              <td style="width:2%">:</td>
+              <td style="width:25%" id="pv-tanggal"></td>
+            </tr>
+            <tr>
+              <td>Jabatan</td>
+              <td>:</td>
+              <td id="pv-jabatan"></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>Divisi</td>
+              <td>:</td>
+              <td id="pv-divisi"></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+          </table>
+
+          <div class="cat-block">
+            <div class="sub-row" style="padding-left:0;">
+              <strong>1. Email</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; :
+              <span id="pv-email-individu">Individu</span> / <span id="pv-email-group">Group</span>
+              (coret yang tidak perlu)
+            </div>
+            <div class="sub-row" style="padding-left:96px;">
+              : &nbsp; <span id="pv-email-user" style="display:inline-block; min-width:130px; border-bottom:1px dotted #333;"></span>
+              @bekawire.com
+            </div>
+            <div class="note-italic" style="padding-left:96px;">
+              *Email Khusus Individu hanya diperuntukan untuk level SPV / Manager UP
+            </div>
+          </div>
+
+          <div class="cat-block">
+            <div class="cat-title">2. Peralatan Kerja</div>
+            <div class="sub-row">a. Hardware &nbsp;&nbsp; : <span id="pv-hardware"></span></div>
+            <div class="sub-row">b. HP &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : <span id="pv-hp"></span></div>
+            <div class="sub-row">c. SimCard &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : <span id="pv-simcard"></span></div>
+            <div class="sub-row">d. Software &nbsp;&nbsp;&nbsp;&nbsp; : <span id="pv-software"></span></div>
+            <div class="sub-row">e. HRIS &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; : <span id="pv-hris"></span></div>
+            <div class="note-italic">
+              *Peralatan Kerja akan diberikan sesuai STOCK READY yang ada di Perusahaan. Jika tidak tersedia, maka akan dibuat Purchase Request (PR) untuk pengadaan baru.
+            </div>
+          </div>
+
+          <div class="cat-block">
+            <div class="cat-title">3. Akses Folder Sites Division ( SharePoint )</div>
+            <div class="multi-cols-4" id="pv-sharepoint"></div>
+            <div class="note-italic">
+              *Akses Folder Departement dalam sites dituliskan detail di kolom uraian.
+            </div>
+          </div>
+
+          <div class="cat-block">
+            <div class="cat-title">4. Module ERP</div>
+            <div class="multi-cols-4" id="pv-erp"></div>
+            <div class="note-italic">
+              *Akses Module mengikut stadarisasi dari RACI
+            </div>
+          </div>
+
+          <div class="cat-block">
+            <div class="cat-title">5. Maintenance and Services</div>
+            <div class="multi-cols-4" id="pv-maintenance"></div>
+            <div style="margin-top:4px;">
+              <div class="cat-title">Uraian :</div>
+              <div class="uraian-box" id="pv-uraian"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sign-grid">
+          <div class="sign-col">
+            <div>Diajukan oleh,</div>
+            <div class="sign-space"></div>
+            <div class="sign-name" id="pv-sign-1"></div>
+            <div class="sign-role">User</div>
+          </div>
+          <div class="sign-col">
+            <div>Disetujui oleh,</div>
+            <div class="sign-space"></div>
+            <div class="sign-name" id="pv-sign-2"></div>
+            <div class="sign-role">Atasan Langsung</div>
+          </div>
+          <div class="sign-col">
+            <div>&nbsp;</div>
+            <div class="sign-space"></div>
+            <div class="sign-name" id="pv-sign-3"></div>
+            <div class="sign-role">Kepala Divisi IT</div>
+          </div>
+          <div class="sign-col">
+            <div>&nbsp;</div>
+            <div class="sign-space"></div>
+            <div class="sign-name" id="pv-sign-4"></div>
+            <div class="sign-role">HRGA</div>
+          </div>
+          <div class="sign-col">
+            <div>Diketahui oleh,</div>
+            <div class="sign-space"></div>
+            <div class="sign-name" id="pv-sign-5"></div>
+            <div class="sign-role">Factory Manager</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="inbox-modal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; color:#155880;">Daftar Form IT Masuk (Supabase)</h3>
+        <button type="button" class="btn-reset" onclick="closeInbox()">Tutup</button>
+      </div>
+      <div id="inbox-list">Memuat data...</div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://pmzcuavqywbnjwkksxeo.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_RyZAoZwC1eCUfiq5WTI4kA_LZeqbkbq";
+
+    const OPTIONS = {
+      hardware: ["PC", "LAPTOP"],
+      hp: ["Yes", "No"],
+      simcard: ["Coorporate"],
+      software: ["Autocad", "Sketch Up", "Adobe", "Other...."],
+      hris: ["Yes", "No"],
+      sharepoint: [
+        "Finance and Accounting", "Manufacture", "Sales Marketing", "HRGA",
+        "HEAD", "MGT Rep", "Marketing Komunikasi", "HRD",
+        "Cost Control", "PPIC", "Sales", "GA",
+        "Purchasing", "Production", "Sales Admin", "",
+        "Coorporate", "Technical", "Technical Specifier", "",
+        "", "QA – QC", "Technical Suppoert Eng", "",
+        "", "Warehouse", "Technical Specifier Proj", ""
+      ],
+      erp: [
+        "Sales Admin Staff", "Production Spv", "Acct Mgr", "HRGA Mgr",
+        "Sales Admin Spv", "Production Staff", "Acct Staff", "HRGA Staff",
+        "Sales Mgr", "QAQC Spv", "Acct Tax", "",
+        "Sales Staff", "QAQC Staff", "Finance Mgr", "",
+        "Purchasing Spv", "PPIC SPV", "Finance Staff", "",
+        "Purchasing Staff", "PPIC Staff", "", "",
+        "TS Spv", "TM Mgr", "", "",
+        "TS Staff", "TM Staff", "", "",
+        "Other…", "Whs Spv", "", "",
+        "", "Whs Staff", "", ""
+      ],
+      maintenance: [
+        "Pembelian Barang", "Installasi Software", "Repair Device", "Reporting Form",
+        "Reporting", "Master Data Baru*", "Update Data Master", "Other...."
+      ]
+    };
+
+    function buildCheckboxes(containerId, items, groupName) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      items.forEach((label, idx) => {
+        if (!label) return;
+        const id = `${groupName}-${idx}`;
+        const wrap = document.createElement("label");
+        wrap.innerHTML = `<input type="checkbox" id="${id}" onchange="renderPreview()" /> ${label}`;
+        container.appendChild(wrap);
+      });
+    }
+
+    function initControls() {
+      buildCheckboxes("opt-hardware", OPTIONS.hardware, "hw");
+      buildCheckboxes("opt-hp", OPTIONS.hp, "hp");
+      buildCheckboxes("opt-simcard", OPTIONS.simcard, "sim");
+      buildCheckboxes("opt-software", OPTIONS.software, "sw");
+      buildCheckboxes("opt-hris", OPTIONS.hris, "hris");
+      buildCheckboxes("opt-sharepoint", OPTIONS.sharepoint, "sp");
+      buildCheckboxes("opt-erp", OPTIONS.erp, "erp");
+      buildCheckboxes("opt-maintenance", OPTIONS.maintenance, "mnt");
+    }
+
+    function renderInlineCheckList(items, groupName, targetId) {
+      const target = document.getElementById(targetId);
+      target.innerHTML = items.map((label, idx) => {
+        const checked = document.getElementById(`${groupName}-${idx}`)?.checked;
+        return `<span style="margin-right:10px;"><span class="box-mark">${checked ? "☑" : "☐"}</span>${label}</span>`;
+      }).join("");
+    }
+
+    function renderGridCheckList(items, groupName, targetId) {
+      const target = document.getElementById(targetId);
+      target.innerHTML = items.map((label, idx) => {
+        if (!label) return `<div></div>`;
+        const checked = document.getElementById(`${groupName}-${idx}`)?.checked;
+        return `<div><span class="box-mark">${checked ? "☑" : "☐"}</span>${label}</div>`;
+      }).join("");
+    }
+
+    function renderPreview() {
+      document.getElementById("pv-nama").textContent = document.getElementById("in-nama").value;
+      document.getElementById("pv-tanggal").textContent = document.getElementById("in-tanggal").value;
+      document.getElementById("pv-jabatan").textContent = document.getElementById("in-jabatan").value;
+      document.getElementById("pv-divisi").textContent = document.getElementById("in-divisi").value;
+
+      const emailType = document.querySelector('input[name="emailType"]:checked')?.value || "";
+      const indEl = document.getElementById("pv-email-individu");
+      const grpEl = document.getElementById("pv-email-group");
+
+      indEl.classList.remove("strike");
+      grpEl.classList.remove("strike");
+      if (emailType === "Individu") grpEl.classList.add("strike");
+      if (emailType === "Group") indEl.classList.add("strike");
+
+      document.getElementById("pv-email-user").textContent = document.getElementById("in-email-user").value;
+
+      renderInlineCheckList(OPTIONS.hardware, "hw", "pv-hardware");
+      renderInlineCheckList(OPTIONS.hp, "hp", "pv-hp");
+      renderInlineCheckList(OPTIONS.simcard, "sim", "pv-simcard");
+      renderInlineCheckList(OPTIONS.software, "sw", "pv-software");
+      renderInlineCheckList(OPTIONS.hris, "hris", "pv-hris");
+
+      renderGridCheckList(OPTIONS.sharepoint, "sp", "pv-sharepoint");
+      renderGridCheckList(OPTIONS.erp, "erp", "pv-erp");
+      renderGridCheckList(OPTIONS.maintenance, "mnt", "pv-maintenance");
+
+      document.getElementById("pv-uraian").textContent = document.getElementById("in-uraian").value;
+      document.getElementById("pv-sign-1").textContent = document.getElementById("in-sign-1").value;
+      document.getElementById("pv-sign-2").textContent = document.getElementById("in-sign-2").value;
+      document.getElementById("pv-sign-3").textContent = document.getElementById("in-sign-3").value;
+      document.getElementById("pv-sign-4").textContent = document.getElementById("in-sign-4").value;
+      document.getElementById("pv-sign-5").textContent = document.getElementById("in-sign-5").value;
+    }
+
+    function getCheckedIndices(items, prefix) {
+      const arr = [];
+      items.forEach((label, idx) => {
+        if (label && document.getElementById(`${prefix}-${idx}`)?.checked) arr.push(idx);
+      });
+      return arr;
+    }
+
+    function setCheckedIndices(items, prefix, indices) {
+      items.forEach((label, idx) => {
+        const el = document.getElementById(`${prefix}-${idx}`);
+        if (el) el.checked = Array.isArray(indices) && indices.includes(idx);
+      });
+    }
+
+    function collectFormData() {
+      return {
+        nama: document.getElementById("in-nama").value,
+        tanggal: document.getElementById("in-tanggal").value,
+        jabatan: document.getElementById("in-jabatan").value,
+        divisi: document.getElementById("in-divisi").value,
+        emailType: document.querySelector('input[name="emailType"]:checked')?.value || "",
+        emailUser: document.getElementById("in-email-user").value,
+        hw: getCheckedIndices(OPTIONS.hardware, "hw"),
+        hp: getCheckedIndices(OPTIONS.hp, "hp"),
+        sim: getCheckedIndices(OPTIONS.simcard, "sim"),
+        sw: getCheckedIndices(OPTIONS.software, "sw"),
+        hris: getCheckedIndices(OPTIONS.hris, "hris"),
+        sp: getCheckedIndices(OPTIONS.sharepoint, "sp"),
+        erp: getCheckedIndices(OPTIONS.erp, "erp"),
+        mnt: getCheckedIndices(OPTIONS.maintenance, "mnt"),
+        uraian: document.getElementById("in-uraian").value,
+        sign1: document.getElementById("in-sign-1").value,
+        sign2: document.getElementById("in-sign-2").value,
+        sign3: document.getElementById("in-sign-3").value,
+        sign4: document.getElementById("in-sign-4").value,
+        sign5: document.getElementById("in-sign-5").value
+      };
+    }
+
+    function applyFormData(d) {
+      resetForm();
+      document.getElementById("in-nama").value = d.nama || "";
+      document.getElementById("in-tanggal").value = d.tanggal || "";
+      document.getElementById("in-jabatan").value = d.jabatan || "";
+      document.getElementById("in-divisi").value = d.divisi || "";
+
+      if (d.emailType) {
+        const radio = document.querySelector(`input[name="emailType"][value="${d.emailType}"]`);
+        if (radio) radio.checked = true;
+      }
+      document.getElementById("in-email-user").value = d.emailUser || "";
+
+      setCheckedIndices(OPTIONS.hardware, "hw", d.hw);
+      setCheckedIndices(OPTIONS.hp, "hp", d.hp);
+      setCheckedIndices(OPTIONS.simcard, "sim", d.sim);
+      setCheckedIndices(OPTIONS.software, "sw", d.sw);
+      setCheckedIndices(OPTIONS.hris, "hris", d.hris);
+      setCheckedIndices(OPTIONS.sharepoint, "sp", d.sp);
+      setCheckedIndices(OPTIONS.erp, "erp", d.erp);
+      setCheckedIndices(OPTIONS.maintenance, "mnt", d.mnt);
+
+      document.getElementById("in-uraian").value = d.uraian || "";
+      document.getElementById("in-sign-1").value = d.sign1 || "";
+      document.getElementById("in-sign-2").value = d.sign2 || "";
+      document.getElementById("in-sign-3").value = d.sign3 || "";
+      document.getElementById("in-sign-4").value = d.sign4 || "";
+      document.getElementById("in-sign-5").value = d.sign5 || "";
+      renderPreview();
+    }
+
+    function resetForm() {
+      document.querySelectorAll('#editor input[type="text"], #editor textarea').forEach(el => el.value = "");
+      document.querySelectorAll('#editor input[type="checkbox"], #editor input[type="radio"]').forEach(el => el.checked = false);
+      renderPreview();
+    }
+
+    function supabaseHeaders() {
+      return {
+        "apikey": SUPABASE_ANON_KEY,
+        "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+        "Content-Type": "application/json",
+        "Prefer": "return=representation"
+      };
+    }
+
+    async function submitFormToSupabase() {
+      const payload = collectFormData();
+      const now = new Date();
+      const ticketCode = "IT-" + now.getFullYear() +
+        String(now.getMonth() + 1).padStart(2, "0") +
+        String(now.getDate()).padStart(2, "0") + "-" +
+        String(now.getHours()).padStart(2, "0") +
+        String(now.getMinutes()).padStart(2, "0") +
+        String(now.getSeconds()).padStart(2, "0");
+
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/form_it`, {
+          method: "POST",
+          headers: supabaseHeaders(),
+          body: JSON.stringify([{
+            ticket_code: ticketCode,
+            nama: payload.nama,
+            tanggal: payload.tanggal,
+            jabatan: payload.jabatan,
+            divisi: payload.divisi,
+            payload
+          }])
+        });
+        if (!res.ok) throw new Error(await res.text());
+        const data = await res.json();
+        const saved = data[0];
+        alert(`Form berhasil dikirim ke IT!\nKode: ${saved.ticket_code}`);
+      } catch (err) {
+        alert("Gagal mengirim form ke Supabase: " + err.message);
+      }
+    }
+
+    function openInbox() {
+      document.getElementById("inbox-modal").style.display = "flex";
+      loadInboxList();
+    }
+
+    function closeInbox() {
+      document.getElementById("inbox-modal").style.display = "none";
+    }
+
+    async function loadInboxList() {
+      const listEl = document.getElementById("inbox-list");
+      listEl.innerHTML = "<p>Memuat daftar form masuk dari Supabase...</p>";
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/form_it?select=*&order=created_at.desc`, {
+          headers: supabaseHeaders()
+        });
+        if (!res.ok) throw new Error(await res.text());
+        const rows = await res.json();
+        if (!rows.length) {
+          listEl.innerHTML = "<p>Belum ada form yang masuk.</p>";
+          return;
+        }
+        window.__INBOX_ROWS__ = rows;
+        listEl.innerHTML = rows.map((r, idx) => `
+          <div class="inbox-item">
+            <div>
+              <div class="inbox-meta"><strong>${r.nama || "-"}</strong> (${r.jabatan || "-"} — ${r.divisi || "-"})</div>
+              <div class="inbox-sub">Kode: ${r.ticket_code} | Tgl Form: ${r.tanggal || "-"} | Masuk: ${new Date(r.created_at).toLocaleString("id-ID")}</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-print" onclick="pickRow(${idx}, false)">Ambil</button>
+              <button type="button" class="btn-send" onclick="pickRow(${idx}, true)">Ambil & Print</button>
+            </div>
+          </div>
+        `).join("");
+      } catch (err) {
+        listEl.innerHTML = "<p>Gagal memuat data: " + err.message + "</p>";
+      }
+    }
+
+    function pickRow(index, autoPrint) {
+      const row = window.__INBOX_ROWS__?.[index];
+      if (!row) return;
+      applyFormData(row.payload || {});
+      const url = new URL(window.location.href);
+      url.searchParams.set("id", row.id);
+      window.history.replaceState({}, "", url);
+      closeInbox();
+      if (autoPrint) {
+        setTimeout(() => window.print(), 200);
+      }
+    }
+
+    async function checkUrlIdOnLoad() {
+      const id = new URLSearchParams(window.location.search).get("id");
+      if (!id) return;
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/form_it?id=eq.${encodeURIComponent(id)}&select=*`, {
+          headers: supabaseHeaders()
+        });
+        const rows = await res.json();
+        if (rows?.[0]?.payload) {
+          applyFormData(rows[0].payload);
+        }
+      } catch (e) {}
+    }
+
+    initControls();
+    renderPreview();
+    checkUrlIdOnLoad();
+  </script>
+</body>
+</html>
